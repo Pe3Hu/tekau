@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://dccc3h6kc2jj6"]
+
+[ext_resource type="Script" uid="uid://uk3xo3npg8k5" path="res://entities/avatar/avatar.gd" id="1_e2sbr"]
+[ext_resource type="PackedScene" uid="uid://bi3qppxawct4o" path="res://entities/avatar/spot/spot.tscn" id="2_7svoj"]
+
+[node name="Avatar" type="MarginContainer"]
+custom_minimum_size = Vector2(600, 600)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e2sbr")
+
+[node name="Spots" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="SpotHR" parent="Spots" instance=ExtResource("2_7svoj")]
+unique_name_in_owner = true
+position = Vector2(581, 304)
+orientation = "HR"
+
+[node name="SpotMR" parent="Spots" instance=ExtResource("2_7svoj")]
+unique_name_in_owner = true
+position = Vector2(581, 304)
+orientation = "MR"
+
+[node name="SpotLR" parent="Spots" instance=ExtResource("2_7svoj")]
+unique_name_in_owner = true
+position = Vector2(581, 304)
+orientation = "LR"
+
+[node name="SpotLL" parent="Spots" instance=ExtResource("2_7svoj")]
+unique_name_in_owner = true
+position = Vector2(581, 304)
+orientation = "LL"
+
+[node name="SpotML" parent="Spots" instance=ExtResource("2_7svoj")]
+unique_name_in_owner = true
+position = Vector2(581, 304)
+orientation = "ML"
+
+[node name="SpotHL" parent="Spots" instance=ExtResource("2_7svoj")]
+unique_name_in_owner = true
+position = Vector2(581, 304)

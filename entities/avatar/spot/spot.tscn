@@ -1,0 +1,141 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi3qppxawct4o"]
+
+[ext_resource type="Script" uid="uid://qh4o27gj8fdy" path="res://entities/avatar/spot/spot.gd" id="1_wvboy"]
+[ext_resource type="FontFile" uid="uid://baj2e0ywehoya" path="res://assets/fonts/HDSinar-ReversedBold.ttf" id="2_mw610"]
+
+[node name="Spot" type="Node2D"]
+script = ExtResource("1_wvboy")
+
+[node name="PolygonHealth" type="Polygon2D" parent="."]
+unique_name_in_owner = true
+color = Color(1, 0.38, 0.38, 1)
+polygon = PackedVector2Array(30, 0, 15, 26, -15, 26, -30, 0, -15, -26, 15, -26)
+
+[node name="PolygonArmors" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="PolygonArmorN" type="Polygon2D" parent="PolygonArmors"]
+color = Color(0.671333, 0.42, 1, 1)
+polygon = PackedVector2Array(-15, -26, 15, -26, 30, -52, -30, -52)
+
+[node name="PolygonArmorNO" type="Polygon2D" parent="PolygonArmors"]
+color = Color(0.671333, 0.42, 1, 1)
+polygon = PackedVector2Array(15, -26, 30, 0, 60, 0, 30, -52)
+
+[node name="PolygonArmorSO" type="Polygon2D" parent="PolygonArmors"]
+color = Color(0.671333, 0.42, 1, 1)
+polygon = PackedVector2Array(30, 0, 15, 26, 30, 52, 60, 0)
+
+[node name="PolygonArmorS" type="Polygon2D" parent="PolygonArmors"]
+color = Color(0.671333, 0.42, 1, 1)
+polygon = PackedVector2Array(15, 26, -15, 26, -30, 52, 30, 52)
+
+[node name="PolygonArmorSW" type="Polygon2D" parent="PolygonArmors"]
+color = Color(0.671333, 0.42, 1, 1)
+polygon = PackedVector2Array(-15, 26, -30, 0, -60, 0, -30, 52)
+
+[node name="PolygonArmorNW" type="Polygon2D" parent="PolygonArmors"]
+color = Color(0.671333, 0.42, 1, 1)
+polygon = PackedVector2Array(-30, 0, -15, -26, -30, -52, -60, 0)
+
+[node name="Labels" type="Node2D" parent="."]
+position = Vector2(-16, -16)
+
+[node name="ArmorLabels" type="Node2D" parent="Labels"]
+
+[node name="LabelArmor0" type="Label" parent="Labels/ArmorLabels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_left = -61.0
+offset_top = -16.0
+offset_right = -29.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArmor1" type="Label" parent="Labels/ArmorLabels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_left = 6.45
+offset_top = -54.97
+offset_right = 38.45
+offset_bottom = -22.97
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelArmor2" type="Label" parent="Labels/ArmorLabels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_left = 6.45
+offset_top = 22.97
+offset_right = 38.45
+offset_bottom = 54.97
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelHealth" type="Label" parent="Labels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_right = 32.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelReaction" type="Label" parent="Labels"]
+unique_name_in_owner = true
+offset_left = -63.0
+offset_top = 50.0
+offset_right = -31.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.13, 0.304, 1, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Threats" type="Node2D" parent="Labels"]
+
+[node name="LabelThreatCurrent" type="Label" parent="Labels/Threats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_left = 22.0
+offset_top = -80.0
+offset_right = 54.0
+offset_bottom = -48.0
+theme_override_colors/font_color = Color(0.89, 0.0712, 0.330487, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelThreatNext" type="Label" parent="Labels/Threats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+offset_left = 48.0
+offset_top = -103.0
+offset_right = 80.0
+offset_bottom = -71.0
+theme_override_colors/font_color = Color(0.89, 0.3115, 0.494692, 1)
+theme_override_fonts/font = ExtResource("2_mw610")
+theme_override_font_sizes/font_size = 23
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1

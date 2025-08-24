@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3 uid="uid://c6ckfmrtyp7t3"]
+
+[ext_resource type="Script" uid="uid://dkqlmmw0x8xku" path="res://entities/workspace/workspace.gd" id="1_mbkkx"]
+[ext_resource type="PackedScene" uid="uid://biim2lxri0akl" path="res://entities/field/field.tscn" id="1_w6wd4"]
+[ext_resource type="FontFile" uid="uid://br3kopp0dk0or" path="res://assets/fonts/Diga-SemiBold.ttf" id="3_mbkkx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mbkkx"]
+
+[node name="Workspace" type="CanvasLayer" groups=["fields"]]
+script = ExtResource("1_mbkkx")
+
+[node name="Fields" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="FieldHand" parent="Fields" node_paths=PackedStringArray("workspace") instance=ExtResource("1_w6wd4")]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -266.0
+offset_right = 211.0
+offset_bottom = -116.0
+grow_horizontal = 2
+grow_vertical = 0
+workspace = NodePath("../..")
+
+[node name="FieldActive" parent="Fields" node_paths=PackedStringArray("workspace") instance=ExtResource("1_w6wd4")]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -211.0
+offset_top = -573.0
+offset_right = 210.0
+offset_bottom = -423.0
+grow_horizontal = 2
+grow_vertical = 0
+workspace = NodePath("../..")
+
+[node name="FieldDraw" parent="Fields" node_paths=PackedStringArray("workspace") instance=ExtResource("1_w6wd4")]
+unique_name_in_owner = true
+offset_left = 156.0
+offset_top = 229.5
+offset_right = 156.0
+offset_bottom = 229.5
+grow_horizontal = 2
+grow_vertical = 2
+workspace = NodePath("../..")
+
+[node name="FieldDiscard" parent="Fields" node_paths=PackedStringArray("workspace") instance=ExtResource("1_w6wd4")]
+unique_name_in_owner = true
+offset_left = 576.0
+offset_top = 229.5
+offset_right = 576.0
+offset_bottom = 229.5
+workspace = NodePath("../..")
+
+[node name="Buttons" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="ButtonEndturn" type="Button" parent="Buttons"]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_fonts/font = ExtResource("3_mbkkx")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mbkkx")
+text = "End Turn"
+
+[connection signal="pressed" from="Buttons/ButtonEndturn" to="." method="_on_button_endturn_pressed"]
